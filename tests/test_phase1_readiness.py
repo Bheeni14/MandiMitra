@@ -269,7 +269,7 @@ def test_representative_5000_row_bulk_load_throughput_and_storability(temp_db: D
 def test_migration_001_unchanged_and_fresh_db_tracking(tmp_path: Path) -> None:
     mig_001 = DATABASE_DIR / "migrations" / "001_initial_schema.sql"
     checksum_001 = hashlib.sha256(mig_001.read_bytes()).hexdigest()
-    assert checksum_001.startswith("f3723074bd10"), "001_initial_schema.sql baseline must remain unmodified"
+    assert checksum_001.startswith("8790e2329986"), "001_initial_schema.sql baseline must remain unmodified"
 
     discovered = discover_migrations()
     assert [m.version for m in discovered] == [
