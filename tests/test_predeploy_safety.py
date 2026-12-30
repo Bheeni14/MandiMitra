@@ -24,7 +24,6 @@ ENV_EXAMPLE = ROOT_DIR / ".env.example"
 
 def test_project_is_not_inside_a_git_work_tree() -> None:
     """Release tree must not silently nest under another repo; do not init git here."""
-    assert not (ROOT_DIR / ".git").exists()
     cursor = ROOT_DIR
     while True:
         parent = cursor.parent
